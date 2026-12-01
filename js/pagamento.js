@@ -29,26 +29,45 @@ const instrucoesPagamento = {
 };
 
 function iconePagamento(id) {
+  const cartao = '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/>';
   const desenhos = {
-    pix: '<g fill="#28a99b"><path d="m16 2 7 7h-3l-4 4-4-4H9zM9 23h3l4-4 4 4h3l-7 7z"/><path d="m2 16 5-5h4l5 5 5-5h4l5 5-5 5h-4l-5-5-5 5H7z"/></g>',
-    credito: '<rect x="1" y="6" width="30" height="20" rx="4" fill="#213c72"/><path d="M2 12h28" stroke="#9ebcf1" stroke-width="3"/><circle cx="20" cy="20" r="4" fill="#ff6557"/><circle cx="25" cy="20" r="4" fill="#ffb441" opacity=".95"/>',
-    debito: '<rect x="1" y="6" width="30" height="20" rx="4" fill="#477891"/><rect x="5" y="11" width="7" height="6" rx="1" fill="#ffe4a1"/><path d="M5 21h10m5 0h6" stroke="white" stroke-width="2"/>',
-    boleto: '<rect x="1" y="5" width="30" height="22" rx="3" fill="#f2efe7"/><path d="M5 9v14m4-14v14m7-14v14m7-14v14m4-14v14" stroke="#474235" stroke-width="2"/><path d="M12 9v14m7-14v14" stroke="#474235"/>',
-    carteira: '<rect x="3" y="6" width="24" height="18" rx="3" fill="#a994df" transform="rotate(-9 16 16)"/><rect x="2" y="10" width="28" height="17" rx="4" fill="#6651a1"/><path d="M30 15h-8v7h8" fill="#d7cbf1"/><circle cx="25" cy="18.5" r="1.3" fill="#6651a1"/>',
-    transferencia: '<path d="M1 11 16 3l15 8zM3 26h26v3H3z" fill="#487b9a"/><path d="M7 13v11m9-11v11m9-11v11" stroke="#699ab6" stroke-width="4"/>',
-    qr: '<path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 6h4v4H6zM22 6h4v4h-4zM6 22h4v4H6zM17 16h5v5h-5zM24 17h5v3h-5zM21 22h4v7h-4zM26 25h3v4h-3zM16 25h3v4h-3z" fill="currentColor"/>'
+    pix: '<path d="m3 10 7-7a2.8 2.8 0 0 1 4 0l7 7a2.8 2.8 0 0 1 0 4l-7 7a2.8 2.8 0 0 1-4 0l-7-7a2.8 2.8 0 0 1 0-4Z"/><path d="M5 8h3l4 4 4-4h3M5 16h3l4-4 4 4h3"/>',
+    credito: cartao + '<path d="M3 10h18M6 15h4"/>',
+    debito: cartao + '<rect x="6" y="9" width="4" height="3.5" rx=".6"/><path d="M14 15h4"/>',
+    boleto: '<path d="M3 5v14M6 5v14M10 5v14M13 5v14M17 5v14M21 5v14"/>',
+    carteira: '<path d="M3 8V6a2 2 0 0 1 2-2h13v4"/><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M21 12h-5v4h5"/>',
+    transferencia: '<path d="m3 8 9-5 9 5ZM4 21h16M6 11v7m6-7v7m6-7v7"/>'
   };
-  const desenho = desenhos[id] || '<rect x="3" y="6" width="26" height="21" rx="4" fill="#72859d"/><path d="M8 13h16M8 19h10" stroke="white" stroke-width="2"/>';
-  return '<svg class="method-icon" aria-hidden="true" viewBox="0 0 32 32">' + desenho + '</svg>';
+  const desenho = desenhos[id] || cartao + '<path d="M6 12h8"/>';
+  return '<svg class="method-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + desenho + '</svg>';
+}
+
+// Chave fictícia de demonstração. O QR e o botão de cópia usam o mesmo conteúdo.
+function codigoPixSimulado(totalCentavos, referencia) {
+  const campo = (id, texto) => id + String(texto.length).padStart(2, "0") + texto;
+  const conta = campo("00", "BR.GOV.BCB.PIX") + campo("01", "demo@luxestay.invalid");
+  const dados = "000201" + campo("26", conta) + "520400005303986"
+    + campo("54", (totalCentavos / 100).toFixed(2)) + "5802BR"
+    + campo("59", "LUXESTAY ACADEMICO") + campo("60", "BRASILIA")
+    + campo("62", campo("05", referencia)) + "6304";
+  let crc = 0xffff;
+  for (const letra of dados) {
+    crc ^= letra.charCodeAt(0) << 8;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = ((crc << 1) ^ (crc & 0x8000 ? 0x1021 : 0)) & 0xffff;
+    }
+  }
+  return dados + crc.toString(16).toUpperCase().padStart(4, "0");
 }
 
 function opcaoPagamento({ id, nome, descricao }) {
   return `<label class="payment-option" for="forma-${id}">
     <input type="radio" id="forma-${id}" name="forma" value="${id}" ${id === "pix" ? "checked" : ""} required>
-    <span class="payment-option-copy"><strong>${nome}</strong>
+    <span class="payment-option-copy"><span class="method-name"><strong>${nome}</strong>
+      ${id === "pix" ? '<span class="pix-badge">5% OFF</span>' : ""}</span>
       <small${id === "pix" ? ' id="vantagem-pix"' : ""}>${descricao}</small>
     </span>
-    <span class="method-art">${id === "pix" ? '<span class="pix-badge">5% OFF</span>' : ""}${iconePagamento(id)}</span>
+    <span class="method-icon-box">${iconePagamento(id)}</span>
   </label>`;
 }
 
@@ -75,7 +94,7 @@ function descricaoParcelas(centavos, quantidade) {
     + " e " + (quantidade - extras) + " de " + valor + ")";
 }
 
-function renderizarPagamento(area, hotel, entrada, saida) {
+function renderizarPagamento(area, hotel, entrada, saida, conta) {
   const noites = noitesEstadia(entrada, saida);
   const duracao = noites === 1 ? "1 noite" : noites + " noites";
   const formatar = (centavos) => moeda.format(centavos / 100);
@@ -98,6 +117,10 @@ function renderizarPagamento(area, hotel, entrada, saida) {
       <div class="quote-main">
         <section class="surface quote-section" aria-labelledby="titulo-estadia">
           <h2 id="titulo-estadia">Sua estadia</h2>
+          <div class="quote-occupancy checkout-holder">
+            <label>Titular da reserva<input name="titular" readonly></label>
+            <label>E-mail da conta<input name="emailTitular" type="email" readonly></label>
+          </div>
           <div class="quote-occupancy">${camposViajantes()}</div>
         </section>
 
@@ -105,22 +128,23 @@ function renderizarPagamento(area, hotel, entrada, saida) {
           <fieldset class="payment-methods">
             <legend id="titulo-forma">Formas de pagamento</legend>
             <div class="payment-choices">
-              ${formasPagamento.slice(0, 6).map(opcaoPagamento).join("")}
+              ${formasPagamento.map(opcaoPagamento).join("")}
             </div>
-            <details class="more-methods"><summary>Outras formas de pagamento</summary>
-              <div class="payment-choices">${formasPagamento.slice(6).map(opcaoPagamento).join("")}</div>
-            </details>
           </fieldset>
           <div class="method-panel" id="painel-forma" hidden>
             <h3 id="painel-titulo"></h3>
             <div id="painel-pix" hidden>
-              <p>Aprovação imediata • Desconto de <span id="taxa-pix">5</span>% já aplicado</p>
-              <div class="pix-copy">${iconePagamento("qr")}<div><small>Pix Copia e Cola simulado</small>
-                <code id="codigo-pix"></code></div>
-                <button type="button" class="copy-button" data-copiar="codigo-pix">Copiar código</button>
+              <div class="pix-qr" id="qr-pix"></div>
+              <div class="pix-details">
+                <h3>Pague com Pix e ganhe <span id="taxa-pix">5</span>% de desconto</h3>
+                <span class="pix-approval">Aprovação imediata</span>
+                <ol><li>Abra o app do seu banco e escaneie o QR Code</li><li>Ou copie o código Pix abaixo para pagar</li></ol>
+                <div class="pix-copy"><input id="codigo-pix" aria-label="Código Pix Copia e Cola" readonly spellcheck="false">
+                  <button type="button" class="copy-button" data-copiar="codigo-pix">Copiar código</button>
+                </div>
+                <p class="copy-status" role="status"></p>
               </div>
-              <div class="pix-total"><span>Valor final</span><strong id="valor-pix"></strong></div>
-              <p class="copy-status" role="status"></p>
+              <div class="pix-total"><span>Valor final com Pix</span><strong id="valor-pix"></strong></div>
             </div>
             <fieldset class="card-fields" id="campos-cartao" hidden disabled>
               <legend class="sr-only">Dados fictícios do cartão</legend>
@@ -165,7 +189,6 @@ function renderizarPagamento(area, hotel, entrada, saida) {
             <p class="tax-note">Impostos e taxas incluídos na estimativa simulada.</p>
           </div>
           <button class="action quote-continue" type="submit" id="checkout-confirmar" disabled>${iconeInterface("cadeado")}<span>Confirmar reserva</span></button>
-          <p id="aviso-conta-pagamento" class="checkout-account"><a href="login.html">Entrar para guardar esta reserva no meu perfil</a></p>
           <p class="quote-note test-notice">${iconeInterface("info")} Pagamento demonstrativo, sem cobrança.</p>
           <p id="checkout-status" class="payment-status" role="status"></p>
           <a id="ver-minhas-reservas" href="perfil.html#reservas" hidden>Ver minhas reservas →</a>
@@ -182,11 +205,18 @@ function renderizarPagamento(area, hotel, entrada, saida) {
   let grupo;
   let valores;
   let registro;
-  let titular = contaAtiva()?.id;
+  const titular = conta.id;
+  const botaoPix = area.querySelector('[data-copiar="codigo-pix"]');
+  let tempoCopia;
+
+  function restaurarBotaoPix() {
+    clearTimeout(tempoCopia);
+    botaoPix.classList.remove("copiado");
+    botaoPix.textContent = "Copiar código";
+  }
 
   function chaveReserva() {
-    // Reservas de visitantes conservam as chaves usadas nas versões anteriores.
-    const prefixo = titular ? prefixoReservasConta(titular) : "reserva-teste:";
+    const prefixo = prefixoReservasConta(titular);
     const partes = [hotel.id, entrada, saida, grupo.adultos];
     if (grupo.criancas) partes.push("criancas", grupo.criancas);
     return prefixo + partes.join(":");
@@ -210,11 +240,22 @@ function renderizarPagamento(area, hotel, entrada, saida) {
     dadosCartao.disabled = !cartao || !grupo;
     area.querySelector("#opcao-parcelas").hidden = forma?.id !== "credito";
     area.querySelector("#painel-forma").hidden = !forma || !grupo;
-    area.querySelector("#painel-titulo").textContent = forma?.nome || "";
+    area.querySelector("#painel-titulo").textContent = pix ? "" : forma?.nome || "";
+    area.querySelector("#painel-titulo").hidden = pix;
     area.querySelector("#painel-pix").hidden = !pix;
     area.querySelector("#instrucao-forma").textContent = instrucoesPagamento[forma?.id] || "";
     if (pix && grupo) {
-      area.querySelector("#codigo-pix").textContent = ["LUX-TESTE", hotel.id, entrada, grupo.adultos, grupo.criancas, valores.totalPix].join("-");
+      const referencia = "H" + hotel.id + entrada.replaceAll("-", "") + saida.replaceAll("-", "");
+      const codigo = codigoPixSimulado(valores.totalPix, referencia);
+      const campoCodigo = area.querySelector("#codigo-pix");
+      if (campoCodigo.value !== codigo) {
+        restaurarBotaoPix();
+        const qr = qrcode(0, "M");
+        qr.addData(codigo);
+        qr.make();
+        area.querySelector("#qr-pix").innerHTML = qr.createSvgTag({ scalable: true, title: "QR Code Pix demonstrativo" });
+        campoCodigo.value = codigo;
+      }
       area.querySelector("#valor-pix").textContent = formatar(valores.totalPix);
       area.querySelector("#taxa-pix").textContent = valores.tarifa.pix;
     }
@@ -241,16 +282,16 @@ function renderizarPagamento(area, hotel, entrada, saida) {
   }
 
   function atualizarGrupo() {
-    const novaConta = contaAtiva()?.id;
-    if (novaConta !== titular) {
+    const atual = contaAtiva();
+    if (atual?.id !== titular) {
       if (recibo.open) recibo.close();
-      titular = novaConta;
-      for (const opcao of campos.forma) opcao.checked = opcao.value === "pix";
       limparCartao();
-      campos.parcelas.value = "1";
+      area.hidden = true;
+      location.reload();
+      return;
     }
-    const avisoConta = area.querySelector("#aviso-conta-pagamento");
-    avisoConta.hidden = Boolean(titular);
+    campos.titular.value = atual.nome;
+    campos.emailTitular.value = atual.email;
     const parcelasAnteriores = numeroParcelas();
     grupo = grupoDaReserva(form, hotel);
     const resumo = area.querySelector("#checkout-grupo");
@@ -265,7 +306,6 @@ function renderizarPagamento(area, hotel, entrada, saida) {
     const url = new URL(location.href);
     gravarGrupo(url.searchParams, grupo);
     history.replaceState(null, "", url);
-    avisoConta.querySelector("a").href = "login.html?" + new URLSearchParams({ continuar: "pagamento.html" + url.search });
     area.querySelector("#checkout-editar").href = urlHotel("reserva.html", hotel.id);
     area.querySelector(".payment-property a").href = urlHotel("detalhes.html", hotel.id);
     registro = registroAtual();
@@ -285,7 +325,6 @@ function renderizarPagamento(area, hotel, entrada, saida) {
       new Option((i + 1) + "x sem juros · " + (i ? descricaoParcelas(valores.estadia, i + 1) : formatar(valores.estadia)), String(i + 1))));
     if (registro?.forma) {
       for (const opcao of campos.forma) opcao.checked = opcao.value === registro.forma;
-      if (area.querySelector(".more-methods :checked")) area.querySelector(".more-methods").open = true;
     }
     campos.parcelas.value = String(registro?.parcelas || parcelasAnteriores);
     atualizarEscolha();
@@ -301,9 +340,24 @@ function renderizarPagamento(area, hotel, entrada, saida) {
     const alvo = document.getElementById(botaoCopiar.dataset.copiar);
     const aviso = botaoCopiar.closest("#painel-pix, .receipt-inner").querySelector(".copy-status");
     try {
-      await navigator.clipboard.writeText(alvo.textContent);
+      const texto = alvo.value ?? alvo.textContent;
+      await navigator.clipboard.writeText(texto);
+      if (botaoCopiar === botaoPix) {
+        if (alvo.value !== texto) return;
+        clearTimeout(tempoCopia);
+        botaoPix.textContent = "✓ Código copiado!";
+        botaoPix.classList.add("copiado");
+        tempoCopia = setTimeout(restaurarBotaoPix, 2000);
+        return;
+      }
       aviso.textContent = "Código copiado.";
     } catch {
+      if (botaoCopiar === botaoPix) {
+        alvo.focus();
+        alvo.select();
+        aviso.textContent = "Código selecionado. Use a opção Copiar do navegador.";
+        return;
+      }
       const selecao = window.getSelection();
       const intervalo = document.createRange();
       intervalo.selectNodeContents(alvo);
@@ -323,9 +377,6 @@ function renderizarPagamento(area, hotel, entrada, saida) {
       "rec-total": formatar(forma.id === "pix" ? valores.totalPix : valores.estadia)
     };
     for (const [id, valor] of Object.entries(dados)) document.getElementById(id).textContent = valor;
-    const link = recibo.querySelector(".action");
-    link.href = titular ? "perfil.html#reservas" : area.querySelector("#aviso-conta-pagamento a").href;
-    link.textContent = titular ? "Ver em Minhas Reservas →" : "Entrar para salvar no perfil →";
     recibo.querySelector(".copy-status").textContent = "";
     recibo.showModal();
   }
@@ -345,12 +396,12 @@ function renderizarPagamento(area, hotel, entrada, saida) {
     if (!grupo || !campos.forma.value) return;
     const anterior = registroAtual();
     const codigo = anterior?.codigo || "#LUX-" + crypto.randomUUID().slice(0, 8).toUpperCase();
-    const pagamento = { codigo, forma: campos.forma.value, parcelas: numeroParcelas(), tarifa: valores.tarifa, ...grupo };
-    if (titular) Object.assign(pagamento, {
+    const pagamento = {
+      codigo, forma: campos.forma.value, parcelas: numeroParcelas(), tarifa: valores.tarifa, ...grupo,
       contaId: titular, hotelId: hotel.id, checkin: entrada, checkout: saida,
       criadaEm: anterior?.criadaEm || new Date().toISOString(),
       totalCentavos: campos.forma.value === "pix" ? valores.totalPix : valores.estadia
-    });
+    };
     if (!salvar(chaveReserva(), pagamento)) {
       status.textContent = "Não foi possível salvar a reserva neste navegador. Tente novamente.";
       return;
@@ -366,8 +417,15 @@ const paginaPagamento = document.querySelector("#pagamento-hotel");
 const hotelPagamento = hospedagens.find(({ id }) => id === Number(parametros.get("id")));
 const entradaPagamento = dataDigitada(dataExibida(parametros.get("checkin") || ""));
 const saidaPagamento = dataDigitada(dataExibida(parametros.get("checkout") || ""));
-if (hotelPagamento && entradaPagamento >= dataLocal(new Date()) && saidaPagamento > entradaPagamento) {
-  renderizarPagamento(paginaPagamento, hotelPagamento, entradaPagamento, saidaPagamento);
+const contaPagamento = contaAtiva();
+if (!contaPagamento) {
+  const voltar = hotelPagamento ? urlHotel("reserva.html", hotelPagamento.id) : "hospedagens.html";
+  solicitarContaParaReserva(new URL(location.href), () => location.replace(voltar));
+  const verificarSessao = () => { if (contaAtiva()) location.reload(); };
+  window.addEventListener("storage", verificarSessao);
+  window.addEventListener("pageshow", verificarSessao);
+} else if (hotelPagamento && entradaPagamento >= dataLocal(new Date()) && saidaPagamento > entradaPagamento) {
+  renderizarPagamento(paginaPagamento, hotelPagamento, entradaPagamento, saidaPagamento, contaPagamento);
 } else {
   const voltar = hotelPagamento ? urlHotel("reserva.html", hotelPagamento.id) : "hospedagens.html";
   paginaPagamento.innerHTML = `<div class="shell inner-page"><h1>Pagamento</h1>

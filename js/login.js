@@ -26,6 +26,20 @@ for (const [indice, aba] of abasConta.entries()) {
   });
 }
 
+if (parametros.get("aba") === "cadastro") selecionarAba(document.getElementById("aba-criar"));
+
+function concluirAcesso() {
+  const retorno = destinoCheckout();
+  if (retorno) {
+    try {
+      // Cada aba conserva sua estadia. Um link de outra estadia tem prioridade.
+      const salvo = sessionStorage.getItem(chaveRetornoReserva);
+      if (salvo === retorno) sessionStorage.removeItem(chaveRetornoReserva);
+    } catch { /* O link contém a estadia completa. */ }
+  }
+  location.replace(retorno || "perfil.html");
+}
+
 async function acessar(operacao) {
   if (cardAcesso.getAttribute("aria-busy") === "true") return;
   const botoes = cardAcesso.querySelectorAll("button");
@@ -34,7 +48,7 @@ async function acessar(operacao) {
   erroAcesso.textContent = "";
   try {
     await operacao();
-    location.replace(enderecoPerfil());
+    concluirAcesso();
   } catch (erro) {
     erroAcesso.textContent = erro.message || "Não foi possível acessar a conta. Tente novamente.";
   } finally {
@@ -61,7 +75,7 @@ for (const botao of document.querySelectorAll("[data-provider]")) {
 }
 
 function verificarAcesso() {
-  if (contaAtiva()) location.replace(enderecoPerfil());
+  if (contaAtiva()) concluirAcesso();
 }
 verificarAcesso();
 window.addEventListener("pageshow", verificarAcesso);

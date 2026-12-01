@@ -154,6 +154,7 @@ function renderizarReserva(area, hotel) {
     const estimativa = new URL(location.href);
     estimativa.search = destino.search;
     history.replaceState(null, "", estimativa);
-    location.assign(destino.href);
+    if (contaAtiva()) location.assign(destino.href);
+    else solicitarContaParaReserva(destino);
   });
 }

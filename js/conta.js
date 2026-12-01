@@ -98,22 +98,42 @@ function prefixoReservasConta(id) {
   return "reserva-conta:" + id + ":";
 }
 
-function destinoCheckout() {
-  const retorno = parametros.get("continuar");
+const chaveRetornoReserva = "luxestay:retorno-reserva";
+
+function solicitarContaParaReserva(destino, aoCancelar) {
+  if (document.querySelector("#acesso-reserva")) return;
+  const retorno = "pagamento.html" + destino.search;
+  const consulta = new URLSearchParams({ continuar: retorno });
+  try { sessionStorage.setItem(chaveRetornoReserva, retorno); }
+  catch { /* O endereço de retorno também acompanha os links. */ }
+  const modal = document.createElement("dialog");
+  modal.id = "acesso-reserva";
+  modal.setAttribute("aria-labelledby", "titulo-acesso-reserva");
+  modal.setAttribute("aria-describedby", "aviso-acesso-reserva");
+  modal.innerHTML = `<form method="dialog"><button class="fechar-acesso" aria-label="Voltar à estadia">×</button></form>
+    <span class="acesso-cadeado">${iconeInterface("cadeado")}</span>
+    <h2 id="titulo-acesso-reserva">Entre ou crie sua conta para continuar</h2>
+    <p id="aviso-acesso-reserva">Para garantir sua reserva e acompanhar seus detalhes, acesse sua conta LuxeStay em poucos segundos.</p>
+    <div class="acoes-acesso"><a class="action" data-entrar autofocus>Fazer login</a>
+    <a class="action" data-criar>Criar conta grátis</a></div>`;
+  modal.querySelector("[data-entrar]").href = "login.html?" + consulta;
+  consulta.set("aba", "cadastro");
+  modal.querySelector("[data-criar]").href = "login.html?" + consulta;
+  modal.addEventListener("close", () => { modal.remove(); aoCancelar?.(); }, { once: true });
+  document.body.append(modal);
+  modal.showModal();
+}
+
+function destinoCheckout(retorno = parametros.get("continuar")) {
   if (!retorno) return null;
   try {
     const url = new URL(retorno, location.href);
     const pagamento = new URL("pagamento.html", location.href);
-    if (url.origin === pagamento.origin && url.pathname === pagamento.pathname && url.searchParams.get("id")) {
+    if (url.origin === pagamento.origin && url.pathname === pagamento.pathname) {
       return "pagamento.html" + url.search;
     }
   } catch { /* Um endereço de retorno inválido leva ao perfil padrão. */ }
   return null;
-}
-
-function enderecoPerfil() {
-  const retorno = destinoCheckout();
-  return retorno ? "perfil.html?" + new URLSearchParams({ continuar: retorno }) : "perfil.html";
 }
 
 atualizarConta();
