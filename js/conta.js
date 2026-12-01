@@ -114,8 +114,8 @@ function solicitarContaParaReserva(destino, aoCancelar) {
     <span class="acesso-cadeado">${iconeInterface("cadeado")}</span>
     <h2 id="titulo-acesso-reserva">Entre ou crie sua conta para continuar</h2>
     <p id="aviso-acesso-reserva">Para garantir sua reserva e acompanhar seus detalhes, acesse sua conta LuxeStay em poucos segundos.</p>
-    <div class="acoes-acesso"><a class="action" data-entrar autofocus>Fazer login</a>
-    <a class="action" data-criar>Criar conta grátis</a></div>`;
+    <div class="acoes-acesso"><a class="action primary" data-entrar autofocus>Fazer login</a>
+    <a class="action secondary" data-criar>Criar conta grátis</a></div>`;
   modal.querySelector("[data-entrar]").href = "login.html?" + consulta;
   consulta.set("aba", "cadastro");
   modal.querySelector("[data-criar]").href = "login.html?" + consulta;

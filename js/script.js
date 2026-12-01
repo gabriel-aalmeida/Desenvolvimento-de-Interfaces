@@ -139,7 +139,7 @@ function mostrarCards(area, hoteis, somenteOfertas = false) {
             <p class="stay-price">${hotel.desconto ? `<del>${moeda.format(hotel.preco)}</del>` : moeda.format(hotel.preco)} <small>/ noite</small></p>
             ${hotel.desconto ? `<p class="price-label sale-price">Black Friday simulada: <strong>${moeda.format(diaria(hotel))}</strong> / noite</p>` : ""}
           </div>
-          <a class="action card-details" href="${linkDetalhes}" aria-label="Ver detalhes de ${hotel.nome}">Ver detalhes <span aria-hidden="true">→</span></a>
+          <a class="action card-details" href="${linkDetalhes}" aria-label="Ver detalhes de ${hotel.nome}">Ver detalhes</a>
         </div>
       </div></article>
     `;

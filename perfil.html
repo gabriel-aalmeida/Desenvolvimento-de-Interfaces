@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#003B95">
+    <meta name="theme-color" content="#FFFFFF">
     <title>Meu perfil | LuxeStay</title>
     <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
@@ -53,7 +53,7 @@
     </header>
     <main id="principal" class="shell profile-page" hidden>
       <h1>Meu perfil</h1>
-      <div class="checkout-return" hidden><a class="action" id="retomar-pagamento" href="pagamento.html">Continuar para o pagamento →</a></div>
+      <div class="checkout-return" hidden><a class="action" id="retomar-pagamento" href="pagamento.html">Continuar para o pagamento</a></div>
       <div class="profile-layout">
         <aside class="profile-sidebar" aria-label="Minha conta">
           <div class="member-card">
@@ -72,7 +72,7 @@
         <div class="profile-content">
           <section id="dados" class="profile-panel" aria-labelledby="titulo-dados">
             <div class="panel-heading"><h2 id="titulo-dados" tabindex="-1">Dados pessoais</h2>
-              <button class="account-edit" id="editar-dados" type="button" aria-expanded="false" aria-controls="form-perfil"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="images/interface.svg#editar"></use></svg> Editar perfil</button>
+              <button class="action secondary account-edit" id="editar-dados" type="button" aria-expanded="false" aria-controls="form-perfil"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="images/interface.svg#editar"></use></svg> Editar perfil</button>
             </div>
             <dl class="personal-rows" id="lista-dados">
               <div><dt>Nome completo</dt><dd data-personal="nome"></dd></div>
@@ -92,7 +92,7 @@
                 <label for="edit-cep">CEP<input id="edit-cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" data-mask="cep" placeholder="00000-000" pattern="[0-9]{5}-[0-9]{3}" aria-describedby="edit-local" ></label>
                 <span id="edit-local" class="cep-status" role="status"></span>
               </div>
-              <div class="form-actions"><button class="action" type="submit">Salvar alterações</button><button class="action secondary" id="cancelar-edicao" type="button">Cancelar</button></div>
+              <div class="form-actions"><button class="action primary" type="submit">Salvar alterações</button><button class="action secondary" id="cancelar-edicao" type="button">Cancelar</button></div>
               <p class="account-error" role="alert"></p>
             </form>
           </section>
@@ -125,7 +125,7 @@
               <div class="password-rules" id="regras-seguranca" aria-live="polite">
                 <span data-rule="tamanho">Mínimo de 6 caracteres</span><span data-rule="iguais">As senhas devem coincidir</span>
               </div>
-              <button type="submit" class="action">Salvar nova senha</button>
+              <button type="submit" class="action primary">Salvar nova senha</button>
               <p class="account-error" role="alert"></p>
             </form>
           </section>

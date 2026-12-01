@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#003B95">
+    <meta name="theme-color" content="#FFFFFF">
     <title>Minha conta | LuxeStay</title>
     <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
@@ -59,9 +59,9 @@
           <button id="aba-criar" role="tab" type="button" aria-selected="false" tabindex="-1" aria-controls="painel-criar">Criar conta</button>
         </div>
         <div class="social-actions" role="group" aria-label="Acesso social de demonstração">
-          <button type="button" class="social-button social-google" data-provider="google"><img src="images/google.svg" width="21" height="21" alt="">Continuar com Google</button>
-          <button type="button" class="social-button social-apple" data-provider="apple"><img src="images/apple.svg" width="21" height="21" alt="">Continuar com Apple</button>
-          <button type="button" class="social-button social-facebook" data-provider="facebook"><img src="images/facebook.svg" width="21" height="21" alt="">Continuar com Facebook</button>
+          <button type="button" class="action secondary social-button social-google" data-provider="google"><img src="images/google.svg" width="21" height="21" alt="">Continuar com Google</button>
+          <button type="button" class="action secondary social-button social-apple" data-provider="apple"><img src="images/apple.svg" width="21" height="21" alt="">Continuar com Apple</button>
+          <button type="button" class="action secondary social-button social-facebook" data-provider="facebook"><img src="images/facebook.svg" width="21" height="21" alt="">Continuar com Facebook</button>
         </div>
         <div class="email-divider">ou use seu e-mail</div>
         <div id="painel-entrar" role="tabpanel" aria-labelledby="aba-entrar">
@@ -73,7 +73,7 @@
                   <button class="eye-button" type="button" data-eye="login-senha" aria-label="Mostrar senha" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="images/interface.svg#olho"></use></svg></button>
                 </div>
               </div>
-            <button type="submit" class="action account-submit">Entrar</button>
+            <button type="submit" class="action primary account-submit">Entrar</button>
           </form>
         </div>
         <div id="painel-criar" role="tabpanel" aria-labelledby="aba-criar" hidden>
@@ -105,7 +105,7 @@
             <div class="password-rules" id="regras-cadastro" aria-live="polite">
                 <span data-rule="tamanho">Mínimo de 6 caracteres</span><span data-rule="iguais">As senhas devem coincidir</span>
               </div>
-            <button type="submit" class="action account-submit">Criar conta e acessar</button>
+            <button type="submit" class="action primary account-submit">Criar conta e acessar</button>
           </form>
         </div>
         <p id="acesso-status" class="account-error" role="alert"></p>

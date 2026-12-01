@@ -144,7 +144,7 @@ body:has(#detalhes-hotel) {
 .gallery-controls { position: relative; z-index: 2; pointer-events: none; }
 .gallery-controls button { pointer-events: auto; }
 
-.gallery-arrow, .gallery-open, .gallery-close {
+.gallery-arrow, .gallery-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -164,6 +164,7 @@ body:has(#detalhes-hotel) {
 }
 
 .gallery-arrow {
+  border-radius: 4px;
   top: 50%;
   transform: translateY(-50%);
   width: 2.6rem;
@@ -185,14 +186,6 @@ body:has(#detalhes-hotel) {
 .gallery-open {
   bottom: .7rem;
   right: .7rem;
-  gap: .45rem;
-  min-height: 2.15rem;
-  padding: .3rem .65rem;
-  border-radius: .35rem;
-  color: #12233c;
-  background: #ffffffe6;
-  font-size: .81rem;
-  box-shadow: 0 2px 7px #0003;
 }
 
 .gallery-arrow:focus-visible, .gallery-open:focus-visible {
@@ -223,7 +216,7 @@ body:has(#detalhes-hotel) {
 .gallery-close {
   width: 2.6rem;
   height: 2.6rem;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--soft);
   color: var(--ink);
   font-size: 1.5rem;
@@ -306,7 +299,7 @@ body:has(#detalhes-hotel) {
   white-space: nowrap;
 }
 .rate-conditions { margin-top: .65rem; }
-.rate-action { width: 100%; margin-top: 1rem; justify-content: space-between; }
+.rate-action { margin-top: 1rem; }
 
 .property-highlights { margin-top: 1.55rem; }
 .amenity-list {

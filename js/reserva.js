@@ -38,7 +38,7 @@ function renderizarReserva(area, hotel) {
   area.innerHTML = `
     <header class="quote-hero">
       <div class="shell quote-hero-inner">
-        <a class="quote-back" href="${detalhesHotel}">← Voltar aos detalhes</a>
+        <a class="quote-back" href="${detalhesHotel}">Voltar aos detalhes</a>
         <ol class="quote-progress" aria-label="Etapas da reserva">
           <li aria-current="step"><span class="step-number" aria-hidden="true">1</span> Estadia</li>
           <li><span class="step-number" aria-hidden="true">2</span> Pagamento</li>
@@ -102,7 +102,7 @@ function renderizarReserva(area, hotel) {
             <p id="reserva-calculo">Informe as datas para calcular o valor.</p>
           </div>
           <p class="tax-note">Impostos e taxas incluídos na estimativa simulada.</p>
-          <button class="action quote-continue" type="submit" disabled>Ir para pagamento <span aria-hidden="true">→</span></button>
+          <button class="action primary quote-continue" type="submit" disabled>Ir para pagamento</button>
           <p class="quote-note test-notice">${iconeInterface("cadeado")} Reserva de teste, sem cobrança.</p>
         </div>
       </aside>

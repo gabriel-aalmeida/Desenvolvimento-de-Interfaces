@@ -103,7 +103,7 @@ function renderizarPagamento(area, hotel, entrada, saida, conta) {
   area.innerHTML = `
     <header class="quote-hero">
       <div class="shell quote-hero-inner">
-        <a class="quote-back" id="checkout-editar" href="${voltar}">← Editar estadia</a>
+        <a class="quote-back" id="checkout-editar" href="${voltar}">Editar estadia</a>
         <ol class="quote-progress" aria-label="Etapas da reserva">
           <li><span class="step-number">1</span> Estadia <span class="step-done" aria-label="concluída">✓</span></li>
           <li aria-current="step"><span class="step-number">2</span> Pagamento</li>
@@ -140,7 +140,7 @@ function renderizarPagamento(area, hotel, entrada, saida, conta) {
                 <span class="pix-approval">Aprovação imediata</span>
                 <ol><li>Abra o app do seu banco e escaneie o QR Code</li><li>Ou copie o código Pix abaixo para pagar</li></ol>
                 <div class="pix-copy"><input id="codigo-pix" aria-label="Código Pix Copia e Cola" readonly spellcheck="false">
-                  <button type="button" class="copy-button" data-copiar="codigo-pix">Copiar código</button>
+                  <button type="button" class="action copy-button" data-copiar="codigo-pix">Copiar código</button>
                 </div>
                 <p class="copy-status" role="status"></p>
               </div>
@@ -156,7 +156,7 @@ function renderizarPagamento(area, hotel, entrada, saida, conta) {
               <label class="payment-installments" id="opcao-parcelas">Parcelamento<select name="parcelas"></select></label>
             </fieldset>
             <p id="instrucao-forma"></p>
-            <button id="confirmar-no-painel" class="action" type="submit" hidden>Confirmar reserva</button>
+            <button id="confirmar-no-painel" class="action primary" type="submit" hidden>Confirmar reserva</button>
           </div>
         </section>
       </div>
@@ -188,10 +188,10 @@ function renderizarPagamento(area, hotel, entrada, saida, conta) {
             <p id="resumo-forma"></p>
             <p class="tax-note">Impostos e taxas incluídos na estimativa simulada.</p>
           </div>
-          <button class="action quote-continue" type="submit" id="checkout-confirmar" disabled>${iconeInterface("cadeado")}<span>Confirmar reserva</span></button>
+          <button class="action primary quote-continue" type="submit" id="checkout-confirmar" disabled>${iconeInterface("cadeado")}<span>Confirmar reserva</span></button>
           <p class="quote-note test-notice">${iconeInterface("info")} Pagamento demonstrativo, sem cobrança.</p>
           <p id="checkout-status" class="payment-status" role="status"></p>
-          <a id="ver-minhas-reservas" href="perfil.html#reservas" hidden>Ver minhas reservas →</a>
+          <a id="ver-minhas-reservas" href="perfil.html#reservas" hidden>Ver minhas reservas</a>
         </div>
       </aside>
     </form>`;

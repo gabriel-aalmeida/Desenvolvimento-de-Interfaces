@@ -23,7 +23,7 @@ function montarGaleria(fotos) {
           ${fotos.length > 1 ? `<button class="gallery-arrow gallery-prev" type="button" aria-label="Foto anterior">‹</button>
             <button class="gallery-arrow gallery-next" type="button" aria-label="Próxima foto">›</button>` : ""}
           <span class="gallery-count" aria-live="polite"></span>
-          <button class="gallery-open" type="button">${iconeDetalhe("fotos")} Ver ${quantidadeTexto(fotos.length, "foto", "fotos")}</button>
+          <button class="action secondary gallery-open" type="button">${iconeDetalhe("fotos")} Ver ${quantidadeTexto(fotos.length, "foto", "fotos")}</button>
         </div>
       </div>
       <div class="gallery-thumbs" role="group" aria-label="Miniaturas das fotos">
@@ -160,14 +160,14 @@ function renderizarDetalhes(area, hotel) {
 
   document.title = hotel.nome + " | LuxeStay";
   area.innerHTML = `
-    <a class="text-link back-link" href="${urlResultados()}">← Voltar às hospedagens</a>
+    <a class="text-link back-link" href="${urlResultados()}">Voltar às hospedagens</a>
     <header class="property-heading">
       <div>
         <p class="eyebrow">${tipos[hotel.tipo]} · ${destino}</p>
         <h1>${hotel.nome}</h1>
         <div class="property-address">${iconeDetalhe("local")}<span>${endereco} · <a href="#localizacao">Ver localização</a></span></div>
       </div>
-      <a class="action" href="${reserva}">Reservar agora</a>
+      <a class="action primary" href="${reserva}">Reservar agora</a>
     </header>
     <nav class="property-nav" aria-label="Seções da hospedagem">
       <a href="#fotos">Fotos</a><a href="#preco">Diária</a><a href="#sobre">Sobre</a>
@@ -201,7 +201,7 @@ function renderizarDetalhes(area, hotel) {
             <li>${iconeInterface("check")} Cancelamento grátis</li>
             <li>${iconeInterface("check")} Sem taxa de reserva</li>
           </ul>
-          <a class="action rate-action" href="${reserva}">Ver preço e reservar <span aria-hidden="true">→</span></a>
+          <a class="action primary rate-action" href="${reserva}">Ver preço e reservar</a>
         </aside>
         <section id="localizacao" class="property-location" aria-labelledby="titulo-localizacao">
           <span class="location-icon">${iconeDetalhe("local")}</span>
